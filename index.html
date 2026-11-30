@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uttarakhand Temple Locator and Information Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-locked">
+<div id="app">
+<header>
+ <div class="brand"><span class="brand-icon" aria-hidden="true">🛕</span><span class="brand-copy"><strong>उत्तराखंड मंदिर लोकेटर</strong><small>Temple Locator & Information Portal</small></span></div>
+ <nav id="mainNav" aria-label="Main navigation"><button class="auth-entry" onclick="openAuth('login')">Login / लॉगिन</button><button class="auth-entry gold" onclick="openAuth('register')" style="color:#39200e">Register / पंजीकरण</button></nav>
+</header>
+<main class="container">
+<section class="hero" id="home"><div><div class="eyebrow">Devbhoomi Uttarakhand · देवभूमि उत्तराखंड</div>
+<h1>Discover the Sacred Soul of Uttarakhand</h1>
+<p>उत्तराखंड के पवित्र मंदिरों, समृद्ध संस्कृति, स्थानीय परंपराओं और यात्रा की जानकारी को एक ही स्थान पर जानें। Explore temples district by district, in Hindi and English.</p>
+<div class="actions"><button class="gold" onclick="go('districts')">Explore 13 Districts →</button><button class="outline" onclick="go('culture')">Discover Culture</button><button class="gold" onclick="openSubmission()">＋ Add Temple</button></div></div></section>
+<section id="culture"><div class="section-head"><div><div class="eyebrow" style="color:var(--site-primary)">Our heritage / हमारी विरासत</div><h2>Uttarakhand Ki Sanskriti</h2></div></div>
+<div class="panel culture-grid"><div><h3 style="font-family:var(--site-font-heading);font-size:1.4rem">देवभूमि की परंपराएँ</h3>
+<p>उत्तराखंड हिमालयी प्राकृतिक सुंदरता, प्राचीन मंदिरों, लोकगीतों, लोकनृत्यों और जीवंत त्योहारों के लिए प्रसिद्ध है। गढ़वाली और कुमाऊँनी परंपराएँ यहाँ की सांस्कृतिक पहचान का महत्वपूर्ण हिस्सा हैं। नंदा देवी राजजात, हरेला, फूलदेई और स्थानीय मेले प्रकृति तथा समुदाय से गहरा संबंध दर्शाते हैं।</p>
+<p class="muted">Uttarakhand's heritage includes Garhwali and Kumaoni traditions, seasonal festivals, folk music, crafts and pilgrimage routes. This portal is designed to help visitors explore respectfully and plan informed journeys.</p></div>
+<img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1000&q=80" alt="Himalayan mountains of Uttarakhand" loading="lazy"></div></section>
+<section id="districts"><div class="section-head"><div><div class="eyebrow" style="color:var(--site-primary)">Explore by region / क्षेत्र के अनुसार</div><h2>Explore 13 Districts</h2><p class="muted">Kumaon first · Garhwal next · 5 sacred-site listings per district</p><p class="muted">किसी जिले पर टैप करें और वहाँ के मंदिरों की जानकारी देखें।</p></div></div>
+<div class="searchbar"><input id="districtSearch" placeholder="Search district / जिला खोजें..." aria-label="Search district" oninput="renderDistricts()"><select id="lang" onchange="renderTemples()"><option value="both">Hindi + English</option><option value="hi">हिंदी</option><option value="en">English</option></select></div><div class="districts" id="districtGrid"></div></section>
+<section id="templeSection" class="hidden"><div class="section-head"><div><div class="eyebrow" style="color:var(--site-primary)">Temple directory / मंदिर सूची</div><h2 id="selectedDistrict">District Temples</h2><p class="muted" id="districtDescription"></p></div><button class="outline" onclick="backToDistricts()">← All districts / सभी जिले</button></div>
+<div class="searchbar"><input id="templeSearch" placeholder="Search temple name / मंदिर खोजें..." oninput="renderTemples()"></div><div id="templeGrid" class="cards"></div></section>
+<section id="about" class="panel"><h2 style="font-family:var(--site-font-heading)">Plan with care / जिम्मेदारी से यात्रा करें</h2><p class="muted">मंदिरों के खुलने का समय, मौसम, सड़क की स्थिति और स्थानीय नियम यात्रा से पहले आधिकारिक स्रोतों से जाँचें। ऊँचाई वाले तीर्थस्थलों के लिए मौसम और स्वास्थ्य संबंधी तैयारी ज़रूरी है।</p></section>
+</main>
+<footer><div class="footer-inner"><strong>🛕 Uttarakhand Temple Locator and Information Portal</strong><br>Preserving heritage · Discovering devotion · Connecting travellers<br><small>Educational prototype · मंदिरों की जानकारी यात्रा से पहले सत्यापित करें।</small></div></footer>
+</div>
+<div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="modal"><button onclick="closeAuth()" style="float:right;background:transparent;font-size:1.3rem;padding:0 5px" aria-label="Close">×</button><h2 id="authTitle">Welcome / स्वागत है</h2>
+<div class="auth-tabs"><button id="loginTab" class="active" onclick="setAuthMode('login')">Login</button><button id="registerTab" onclick="setAuthMode('register')">Register</button></div>
+<form id="authForm"><div class="field" id="nameField"><label for="fullName">Full name / पूरा नाम</label><input id="fullName" autocomplete="name" placeholder="Your name"></div>
+<div class="field"><label for="email">Email / ईमेल</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+<div class="field"><label for="password">Password / पासवर्ड</label><input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></div>
+<button class="primary" id="authSubmit" type="submit" style="width:100%">Create account / खाता बनाएँ</button><p class="status" id="authStatus" aria-live="polite"></p></form>
+<p class="notice">Demo note: this preview stores demo account details only in this browser. Do not enter a real or reused password. A live site needs a secure backend and hashed passwords.</p></div></div>
+<div id="submissionModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal submission-modal"><button onclick="closeSubmission()" style="float:right;background:transparent;font-size:1.3rem">×</button><h2>Add Temple / मंदिर जोड़ें</h2><form id="templeSubmissionForm">
+<div class="field"><label>Temple name / मंदिर का नाम *</label><input id="submitName" required></div>
+<div class="field"><label>Hindi name / हिंदी नाम</label><input id="submitHindi"></div>
+<div class="field"><label>District / जिला *</label><select id="submitDistrict" required></select></div>
+<div class="field"><label>Location / पूरा पता *</label><input id="submitLocation" required placeholder="Village, tehsil, district"></div>
+<div class="field"><label>Temple photo upload</label><input id="submitPhoto" type="file" accept="image/*"><small>या नीचे फोटो का URL दें। केवल सही मंदिर की फोटो भेजें।</small></div>
+<div class="field"><label>Photo URL</label><input id="submitPhotoUrl" type="url" placeholder="https://..."></div>
+<div class="field"><label>History / मंदिर का इतिहास *</label><textarea id="submitHistory" rows="3" required></textarea></div>
+<div class="field"><label>इतिहास हिंदी में</label><textarea id="submitHistoryHi" rows="3"></textarea></div>
+<div class="field"><label>Nearby attractions / आसपास के दर्शनीय स्थल (comma separated)</label><textarea id="submitNearby" rows="2" placeholder="Place 1, Place 2, Place 3"></textarea></div>
+<div class="field"><label>Source / जानकारी का स्रोत</label><input id="submitSource"></div>
+<button class="primary" type="submit" style="width:100%">Submit for Admin Review</button><p id="submissionStatus" class="status"></p></form>
+<p class="notice">Submission पहले admin के पास जाएगी। Accept होने के बाद ही सभी मंदिरों की सूची में जोड़ी जाएगी।</p></div></div>
+<div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal"><button onclick="closeDetail()" style="float:right;background:transparent;font-size:1.3rem;padding:0 5px">×</button><div id="detailBody"></div></div></div>
+<script src="app.js"></script>
+</body></html>
